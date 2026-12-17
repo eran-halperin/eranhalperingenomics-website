@@ -25,13 +25,14 @@ Site content is already live on GitHub Pages — this is purely about DNS + doma
 
 ## Ordered plan
 1. [x] Confirm/update domain contact email in Wix account settings — email was already correct; mailing address/phone were wrong and got corrected too
-2. [ ] BLOCKED until 2026-10-11 (Wix shows a fresh lock, likely triggered by the Aug 13 renewal update) — unlock the domain in Wix's domain panel (removes clientTransferProhibited)
-3. [ ] BLOCKED until 2026-10-11 — retrieve the EPP/auth code from Wix
+2. [x] Done 2026-12-16 — unlocked via Wix "Transfer away from Wix" (WHOIS status now `ok`)
+3. [x] Done 2026-12-16 — EPP code emailed by Wix (valid 7 days); not recorded here
 4. [x] N/A — no self-service nameserver control exists in Wix; fast decouple isn't possible. Relying on Premium's natural non-renewal (Aug 17) instead.
 5. [x] Done 2026-08-17 — verified site still resolves after Premium plan's paid period ended
 6. [x] Done 2026-07-31 — turned off Premium auto-renew (avoids the $900 charge; plan stays active until Aug 17)
-7. [ ] On/after Oct 11, 2026 — initiate transfer to Porkbun using EPP code, approve confirmation email; add A/CNAME records at Porkbun DNS if nameservers switch
-8. [ ] Wait 5-7 days after step 7 for transfer to complete
+7. [x] Done 2026-12-16 — transfer ordered at Porkbun ($11.81). Options: WHOIS privacy on, auto-renew on, "Move DNS to Porkbun after the transfer" (Porkbun copies records and switches nameservers when transfer completes)
+8. [ ] Wait up to 5-7 days for transfer to complete (approve any Porkbun/Wix confirmation emails to speed it up)
+10. [ ] After transfer: verify registrar = Porkbun, nameservers = Porkbun, all 4 A records + www CNAME present, site + HTTPS working
 9. [x] Done — domain renewal ($93.75, 3-year cycle) went through; WHOIS shows expiry 2029-09-05, updated 2026-08-13
 
 ## Session log
@@ -48,3 +49,5 @@ Considered automating the Aug 17 / Sep 29 check-ins via scheduled cloud routines
 - **2026-08-17**: Ran the Aug 17 check-in. `dig` confirms all 4 GitHub Pages A records (185.199.108/109/110/111.153) and the `www` CNAME (eran-halperin.github.io) still resolve correctly on eranhalperingenomics.com. Nameservers still `ns14/ns15.wixdns.net`, as expected pre-transfer. Premium plan's paid period ending caused no DNS breakage. Only remaining milestone: ~Sep 29, 2026 transfer-lock lift (tasks 2, 3, 7) — registrar choice still undecided.
 
 - **2026-10-02**: WHOIS confirmed the Wix domain renewal went through (expiry now 2029-09-05). Chose Porkbun as the new registrar and created the account. Tried "Transfer away from Wix": Wix says the domain is locked until **Oct 11, 2026** (not Sep 29) — likely a new 60-day lock triggered by the Aug 13 renewal update. Do NOT edit domain contact/privacy settings in Wix before transferring, as that can restart the lock. Next: on/after Oct 11, unlock, get EPP code, start transfer at Porkbun, then check DNS (A records + www CNAME) and HTTPS.
+
+- **2026-12-16**: ICANN annual WHOIS data reminder email arrived — routine, no action taken (did NOT edit contact info, to avoid restarting the 60-day lock). Started the transfer: in Wix (Domains → ⋯ → Transfer away from Wix → "I Still Want to Transfer") — WHOIS lock went from `clientTransferProhibited` to `ok` immediately; EPP code email arrived after a resend. Ignored Wix's "domain is set to point away from Wix / reconnect" banner (expected, don't click). Ordered transfer at Porkbun ($11.81, adds 1 year → expiry 2030-09-05) with WHOIS privacy + auto-renew on and "Move DNS to Porkbun after the transfer" selected (Wix won't allow nameserver changes on the way out). Wix auto-renew is disabled by the transfer, which is fine. Next: once transfer completes, verify registrar/nameservers/records/HTTPS (step 10).
